@@ -118,7 +118,7 @@ TW_LOAD_VENDOR_MODULES  += qti_battery_charger.ko camera.ko dwc3-msm.ko"
 
 # TWRP - Paths
 TW_CUSTOM_CPU_TEMP_PATH := \
-    "/sys/class/thermal/thermal_zone14/temp"
+    "/opt/cpu_temp"
 
 TW_BRIGHTNESS_PATH := \
     "/sys/class/backlight/panel0-backlight/brightness"
