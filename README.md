@@ -33,16 +33,6 @@ Display                 | 12.1" IPS LCD, 120Hz, 1600x2560 (16:10)
 - [x] Flashlight
 - [x] Custom splash
 
-## Notes
-This device does not have SIM/eSIM, so TEE is used instead of Secure Element/StrongBox
-
-```
-vendor.gatekeeper.disable_spu=true
-vendor.gatekeeper.is_security_level_spu=0
-```
-
-This may not be true for the 5G variant of Redmi Pad 2 Pro though. Testing is needed.
-
 ## How to build
 OrangeFox provides a guide to syncing and building the recovery at this page [here](https://wiki.orangefox.tech/dev/building).
 For support with building, refer to [their discord server](https://discord.gg/GpYTArw22N) after reading the [rules](https://wiki.orangefox.tech/telegram_rules).
