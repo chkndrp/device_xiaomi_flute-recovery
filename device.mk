@@ -16,9 +16,6 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 # Enable developer GSI keys
 $(call inherit-product, $(SRC_TARGET_DIR)/product/developer_gsi_keys.mk)
 
-# OTA assert, _global suffix is for ROM compatibility
-TARGET_OTA_ASSERT_DEVICE := flute,flute_global
-
 # Userspace FastbootD support
 PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.1-impl-mock \
@@ -40,8 +37,7 @@ PRODUCT_PACKAGES += \
 # API
 PRODUCT_SHIPPING_API_LEVEL  := 35
 PRODUCT_TARGET_VNDK_VERSION := 35
-BOARD_SHIPPING_API_LEVEL := 35
-SHIPPING_API_LEVEL := 35
+BOARD_SHIPPING_API_LEVEL    := 35
 
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -80,52 +76,3 @@ AB_OTA_POSTINSTALL_CONFIG += \
 # OTA signature verification
 PRODUCT_EXTRA_RECOVERY_KEYS += \
     vendor/recovery/security/miui
-
-# TWRP - Specifics
-TW_DEFAULT_LANGUAGE     := en
-TW_USE_TOOLBOX          := true
-TW_INCLUDE_NTFS_3G      := true
-TW_INCLUDE_RESETPROP    := true
-TW_INCLUDE_LIBRESETPROP := true
-TW_MAX_BRIGHTNESS       := 2047
-TW_EXTRA_LANGUAGES      := true
-TW_DEFAULT_BRIGHTNESS   := 1024
-TW_EXCLUDE_APEX         := true
-TW_INCLUDE_FASTBOOTD    := true
-TWRP_INCLUDE_LOGCAT     := true
-TW_INCLUDE_PYTHON       := true
-TW_NO_SCREEN_BLANK      := true
-TW_NO_HAPTICS           := true
-TW_FRAMERATE            := 120
-
-TW_EXCLUDE_DEFAULT_USB_INIT   := true
-TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
-
-# TWRP - GUI offsets
-TW_X_OFFSET := 260
-TW_W_OFFSET := -520
-
-# TWRP - Modules
-TW_LOAD_VENDOR_MODULES  += "panel_event_notifier.ko xiaomi_touch.ko
-TW_LOAD_VENDOR_MODULES  += focaltech_ft8208.ko nt36532_spi.ko adsp_loader_dlkm.ko
-TW_LOAD_VENDOR_MODULES  += qti_battery_charger.ko camera.ko dwc3-msm.ko"
-
-# TWRP - Paths
-TW_CUSTOM_CPU_TEMP_PATH := \
-    "/opt/cpu_temp"
-
-TW_BRIGHTNESS_PATH := \
-    "/sys/class/backlight/panel0-backlight/brightness"
-
-# TWRP - Crypto
-TW_INCLUDE_CRYPTO               := true
-TW_INCLUDE_CRYPTO_FBE           := true
-TW_INCLUDE_FBE_METADATA_DECRYPT := true
-BOARD_USES_QCOM_FBE_DECRYPTION  := true
-
-PLATFORM_VERSION                := 99.87.36
-PLATFORM_VERSION_LAST_STABLE    := $(PLATFORM_VERSION)
-
-PLATFORM_SECURITY_PATCH := 2127-12-31
-VENDOR_SECURITY_PATCH   := $(PLATFORM_SECURITY_PATCH)
-BOOT_SECURITY_PATCH     := $(PLATFORM_SECURITY_PATCH)
